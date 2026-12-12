@@ -1,0 +1,483 @@
+/* ===== Đợt 3B — Thanh toán, hóa đơn, voucher ===== */
+.pay-stats {
+  --cols: 4;
+  margin-bottom: var(--space-6);
+}
+.pay-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.pay-search {
+  flex: 0 1 380px;
+  min-width: 0;
+}
+.pay-note {
+  margin-top: var(--space-6);
+}
+.voucher-toggle {
+  margin-bottom: var(--space-3);
+}
+
+.pay-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  margin-top: var(--space-5);
+}
+.pay-bill,
+.pay-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.pay-bill__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+.pay-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.pay-facts {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+}
+.pay-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.pay-facts dt {
+  color: var(--color-text-muted);
+}
+.pay-facts dd {
+  margin: 0;
+  text-align: right;
+  color: var(--color-heading);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.pay-items {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  border: 1px solid var(--color-border);
+}
+.pay-items th {
+  background: var(--color-surface-muted);
+  text-align: left;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  padding: var(--space-3);
+}
+.pay-items td {
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  vertical-align: top;
+}
+.pay-items th:not(:first-child),
+.pay-items td:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+.pay-items .cell-sub {
+  display: block;
+}
+.pay-items tr.is-cancelled td {
+  color: var(--color-text-subtle);
+}
+.pay-voucher {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.pay-voucher__form {
+  display: flex;
+  gap: var(--space-2);
+}
+.pay-voucher__input {
+  flex: 1;
+  min-width: 0;
+  height: var(--control-height);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-3);
+  background: var(--color-surface);
+}
+.pay-voucher__applied {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-success-soft);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+}
+.bill-lines {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--fs-sm);
+}
+.bill-lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.bill-lines dt {
+  color: var(--color-text-muted);
+}
+.bill-lines dd {
+  margin: 0;
+  color: var(--color-heading);
+}
+.bill-lines__total {
+  padding-top: var(--space-3);
+  margin-top: var(--space-1);
+  border-top: 1px solid var(--color-border);
+  align-items: baseline;
+}
+.bill-lines__total dt {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+.bill-lines__total dd {
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+}
+.pay-approve {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.pay-approve .input__control {
+  height: var(--control-height);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-3);
+}
+.pay-cash {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.pay-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.pay-change {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  font-size: var(--fs-sm);
+}
+.pay-change strong {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  color: var(--color-heading);
+}
+.pay-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+.pay-qr .qr-code {
+  align-self: center;
+}
+.pay-qr__sim {
+  display: flex;
+  gap: var(--space-2);
+}
+.pay-qr__sim .btn {
+  flex: 1;
+}
+.pay-counted {
+  padding: var(--space-3);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-sm);
+}
+.qr-code {
+  display: block;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Hóa đơn */
+.invoice-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-6);
+  align-items: start;
+  margin-top: var(--space-5);
+}
+.invoice-done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.invoice-done__icon {
+  color: var(--color-primary);
+}
+.invoice-done h2 {
+  font-size: var(--fs-2xl);
+}
+.invoice-done__total {
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  color: var(--color-heading);
+}
+.invoice-done__meta {
+  font-weight: 500;
+  color: var(--color-heading);
+}
+.invoice-done__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.receipt-wrap {
+  padding: var(--space-5);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-sm);
+  max-width: 100%;
+  overflow-x: auto;
+}
+.receipt-80 {
+  width: 80mm;
+  max-width: 100%;
+  padding: 5mm 4mm;
+  background: #fff;
+  color: #111;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+.receipt-80 p {
+  margin: 0;
+}
+.receipt-80 hr {
+  border: 0;
+  border-top: 1px dashed #555;
+  margin: 6px 0;
+}
+.receipt-80__brand,
+.receipt-80__title,
+.receipt-80__sub,
+.receipt-80__foot {
+  text-align: center;
+}
+.receipt-80__brand {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.receipt-80__title {
+  font-weight: 700;
+  margin: 6px 0 !important;
+}
+.receipt-80__items {
+  width: 100%;
+  border-collapse: collapse;
+}
+.receipt-80__items td {
+  padding: 2px 0;
+  vertical-align: top;
+}
+.receipt-80__items td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 6px;
+}
+.receipt-80__items span {
+  display: block;
+  font-size: 11px;
+  color: #444;
+}
+.receipt-80__lines {
+  margin: 0;
+}
+.receipt-80__lines div {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.receipt-80__lines dd {
+  margin: 0;
+}
+.receipt-80__total {
+  font-weight: 700;
+  font-size: 13px;
+  padding: 3px 0;
+}
+
+/* QR bàn (Quản lý) */
+.table-qr-card {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+.table-qr-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+  min-width: 0;
+}
+.table-qr-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  color: var(--color-heading);
+}
+
+/* In: chỉ phần tử đang được in (printElement) hiện ra */
+@media print {
+  @page {
+    margin: 4mm;
+  }
+  body.printing * {
+    visibility: hidden !important;
+  }
+  body.printing .is-printing,
+  body.printing .is-printing * {
+    visibility: visible !important;
+  }
+  body.printing .is-printing {
+    position: fixed;
+    left: 0;
+    top: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .pay-layout,
+  .invoice-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .grid-stats.pay-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .pay-stats .stat-card {
+    padding: var(--space-4);
+  }
+  .pay-stats .stat-card__value {
+    font-size: var(--fs-lg);
+    margin-top: var(--space-2);
+  }
+  .pay-search {
+    flex-basis: 100%;
+  }
+  .pay-voucher__form {
+    flex-direction: column;
+  }
+  .receipt-wrap {
+    padding: var(--space-3);
+  }
+  .table-qr-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.editor-head-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.table-qr-print {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: #fff;
+}
+.table-qr-print__label {
+  font-size: var(--fs-xs);
+  color: #111;
+  text-align: center;
+}
+.qr-code--loading { display: inline-block; background: var(--color-surface-muted); }
+
+/* Đợt 3D — Đặt bàn */
+.booking-mine {
+  margin-top: var(--space-8);
+}
+.booking-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+.booking-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.booking-item__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.booking-edit {
+  align-items: end;
+}
+.booking-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.booking-date {
+  height: var(--control-height);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-3);
+  background: var(--color-surface);
+}
+.free-check {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.free-check__form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  gap: var(--space-3);
+  align-items: end;
+}
+@media (max-width: 960px) {
+  .free-check__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.combo-section { margin-bottom: var(--space-6); } .section-gap { margin-top: var(--space-8); margin-bottom: var(--space-3); }

@@ -1,0 +1,12 @@
+Kiểm thử 3 lần liên tiếp — web (chế độ mock), 24/11/2026 17:06
+DB thật (kiem-thu\*.mjs): chưa chạy với DB thật — máy không có PostgreSQL.
+
+Lần | Unit (vitest) | Playwright (mock) | Build
+----|---------------|-------------------|------
+1 | 536 passed (mã 0) | 260 passed (mã 0) | OK
+2 | 536 passed (mã 0) | 260 passed (mã 0) | OK
+3 | 536 passed (mã 0) | 260 passed (mã 0) | OK
+XONG
+
+Đợt final10 (backend v6.2): chu kỳ trên là chu kỳ duy nhất, 3 lần giống nhau, mã thoát 0.
+Đợt final9: 526 / 257 / OK cả 3 lần.

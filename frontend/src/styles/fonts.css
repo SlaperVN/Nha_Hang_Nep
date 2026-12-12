@@ -1,0 +1,19 @@
+/*
+ * Phông chữ nằm trong dự án (gói @fontsource), không tải từ Google Fonts nên hiển thị đúng khi không có mạng.
+ * Chỉ nạp bộ ký tự latin + vietnamese và các độ đậm đang dùng:
+ *  - Playfair Display (tiêu đề): 400, 500, 400 nghiêng
+ *  - Inter (nội dung): 400, 500, 600
+ */
+@import '@fontsource/playfair-display/latin-400.css';
+@import '@fontsource/playfair-display/vietnamese-400.css';
+@import '@fontsource/playfair-display/latin-500.css';
+@import '@fontsource/playfair-display/vietnamese-500.css';
+@import '@fontsource/playfair-display/latin-400-italic.css';
+@import '@fontsource/playfair-display/vietnamese-400-italic.css';
+
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/vietnamese-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/vietnamese-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/vietnamese-600.css';

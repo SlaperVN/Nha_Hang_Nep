@@ -1,0 +1,91 @@
+/*
+ * Biến thiết kế (design tokens) — nguồn duy nhất cho màu, chữ, khoảng cách.
+ * Màu được lấy mẫu trực tiếp từ ảnh Figma trong D:\nha-hang\figma.
+ */
+:root {
+  /* Màu thương hiệu */
+  --color-primary: #183d32;          /* xanh rêu đậm: nút chính, mục menu đang chọn, tiêu đề */
+  --color-primary-hover: #0f2e25;
+  --color-primary-ink: #fffefa;      /* chữ trên nền xanh */
+  --color-footer: #102d25;           /* nền chân trang công khai */
+  --color-accent: #a4824f;           /* vàng đồng: nhãn nhỏ, biểu tượng, cột biểu đồ nổi bật */
+  --color-accent-soft: #f4ecdf;      /* nền thông báo vàng nhạt, nhãn "chờ" */
+  --color-accent-light: #d9be8c;     /* chữ vàng trên nền tối */
+
+  /* Nền và bề mặt */
+  --color-bg: #f7f5ee;               /* nền trang (kem) */
+  --color-surface: #fffefa;          /* thẻ, bảng, thanh bên */
+  --color-surface-muted: #eaece2;    /* đầu bảng, khối thông tin xám-xanh, nhãn trung tính */
+  --color-border: #dddcd0;
+  --color-border-strong: #c9c8ba;
+  --color-overlay: rgba(24, 61, 50, 0.38);
+
+  /* Chữ */
+  --color-heading: #183d32;
+  --color-text: #2f3a35;
+  --color-text-muted: #6b716b;
+  --color-text-subtle: #8c918a;
+
+  /* Trạng thái */
+  --color-danger: #934e3e;
+  --color-danger-soft: #faefeb;
+  --color-danger-border: #e8cec7;
+  --color-success: #2f6b4f;
+  --color-success-soft: #eaf0e7;
+  --color-info: #4f6d7a;
+  --color-info-soft: #e6edf0;
+
+  /* Màu 5 trạng thái bàn (quy ước nghiệp vụ) */
+  --table-empty: #fffefa;
+  --table-empty-ink: #183d32;
+  --table-reserved: #a4824f;
+  --table-serving: #183d32;
+  --table-waiting-payment: #4f6d7a;
+  --table-cleaning: #934e3e;
+  --table-maintenance: #8a8f8b;
+
+  /* Phông chữ */
+  --font-serif: 'Playfair Display', 'Times New Roman', Georgia, serif;
+  --font-sans: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --fs-eyebrow: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 26px;
+  --fs-2xl: 32px;
+  --fs-3xl: 40px;
+  --fs-display: 64px;
+
+  /* Khoảng cách (thang 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Kích thước khung */
+  --sidebar-width: 232px;
+  --topbar-height: 88px;
+  --content-padding: 32px;
+  --public-max-width: 1280px;
+  --control-height: 44px;
+  --control-height-lg: 48px;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 999px;
+  --shadow-pop: 0 12px 32px rgba(16, 45, 37, 0.12);
+  --shadow-dialog: 0 24px 60px rgba(16, 45, 37, 0.18);
+
+  --transition: 160ms ease;
+}
