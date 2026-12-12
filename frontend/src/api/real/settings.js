@@ -1,10 +1,10 @@
 // Cấu hình công khai của backend v3: GET /settings/public -> { PHI_DICH_VU_PHAN_TRAM: 5, VAT_PHAN_TRAM: 8, GIA_DA_BAO_GOM_VAT: 0, ... } (số).
 // Backend CHƯA trả giờ mở cửa (nằm ở bảng chi_nhanh.gio_mo_cua / gio_dong_cua, không có API công khai):
-// web dùng cấu hình tạm 08:00–22:00 (theo yêu cầu nhóm), và tự dùng GIO_MO_CUA / GIO_DONG_CUA nếu backend thêm vào /settings/public.
+// web dùng cấu hình tạm 07:00–22:00 (theo yêu cầu nhóm), và tự dùng GIO_MO_CUA / GIO_DONG_CUA nếu backend thêm vào /settings/public.
 // LƯU Ý: chi_nhanh mặc định 10:00–22:00 và backend kiểm giờ đặt bàn theo bảng này (OUTSIDE_OPENING_HOURS).
 import { request } from './http.js';
 
-export const DEFAULT_OPENING = { open: '08:00', close: '22:00' };
+export const DEFAULT_OPENING = { open: '07:00', close: '22:00' };
 // Bếp ngừng nhận đơn mang đi trước giờ đóng cửa (như mô phỏng: đóng 22:00, nhận đến 21:30).
 export const LAST_ORDER_BEFORE_CLOSE_MINUTES = 30;
 

@@ -248,8 +248,8 @@ function PaymentView({ data, base, eyebrow, user, onPaid }) {
                 {(isRealApi()
                   ? [
                       ['CASH', 'Tiền mặt', 'Nhập tiền khách đưa, hệ thống tính tiền thừa.'],
-                      ['CARD', 'Thẻ (ghi nhận)', 'Khách đã trả bằng thẻ tại quầy; ghi nhận đúng tổng backend tính.'],
-                      ['CONFIRM', 'Xác nhận giao dịch của khách', 'Khách đã thanh toán thẻ trên điện thoại tại bàn; nhập mã giao dịch khách đưa.'],
+                      ['CARD', 'Thẻ (ghi nhận)', 'Khách đã quẹt thẻ tại quầy; hệ thống ghi nhận đúng tổng tiền của đơn.'],
+                      ['CONFIRM', 'Xác nhận giao dịch của khách', 'Khách đã tự chuyển khoản bằng điện thoại; nhập mã giao dịch hiện trên màn hình của khách.'],
                     ]
                   : [
                       ['CASH', 'Tiền mặt', 'Nhập tiền khách đưa, hệ thống tính tiền thừa.'],
@@ -275,12 +275,12 @@ function PaymentView({ data, base, eyebrow, user, onPaid }) {
                 </div>
               ) : method === 'CONFIRM' ? (
                 <div className="pay-cash" data-testid="confirm-tx-panel">
-                  <TextField label="Mã giao dịch của khách" inputMode="numeric" placeholder="Ví dụ 15" value={txId} onChange={(e) => setTxId(e.target.value.replace(/\D/g, ''))} data-testid="input-tx-id" />
+                  <TextField label="Mã giao dịch khách đọc (chỉ gồm chữ số)" inputMode="numeric" placeholder="Nhập mã khách đưa, ví dụ 15" value={txId} onChange={(e) => setTxId(e.target.value.replace(/\D/g, ''))} data-testid="input-tx-id" />
                   {confirmed ? <Alert tone="success" data-testid="tx-confirmed">Đã xác nhận giao dịch #{confirmed}. Đơn đã thanh toán.</Alert> : null}
                   <Button block onClick={() => run(async () => { await confirmManualPayment(txId); setConfirmed(txId); })} loading={busy} disabled={!txId} data-testid="btn-confirm-tx">
                     Xác nhận đã nhận tiền
                   </Button>
-                  <p className="field__hint">Phục vụ và Quản lý đều xác nhận được (backend v4: PATCH /payments/:id/confirm).</p>
+                  <p className="field__hint">Chỉ bấm sau khi đã thấy tiền về tài khoản. Phục vụ, thu ngân và quản lý đều xác nhận được.</p>
                 </div>
               ) : method === 'CASH' ? (
                 <div className="pay-cash">

@@ -18,6 +18,7 @@ import { useAuth } from '../../auth/authContext.js';
 import { formatTime, minutesBetween, pad2, shortName } from '../../utils/format.js';
 import { playChime } from '../../utils/sound.js';
 import PrintDialog from './PrintDialog.jsx';
+import { Link } from 'react-router-dom';
 
 const COLUMNS = [
   { status: 'NEW', title: 'Đơn mới', hint: 'Nhận phiếu để bắt đầu chế biến' },
@@ -351,6 +352,9 @@ function Ticket({ ticket: t, wait, late, limit, busy, onStart, onItemStart, onIt
         </span>
         <StatusBadge kind="order" status={t.cancelledWhole ? 'CANCELLED' : t.status} data-testid="order-status" />
       </div>
+      <Link to={`/bep/don-vao-bep/${t.orderId}`} className="link-arrow ticket__open" data-testid="btn-open-ticket">
+        Mở đơn · xem từng món <Icon name="arrowRight" size={14} />
+      </Link>
       <div className="ticket__actions">
         {t.status === 'NEW' && perItem ? (
           <p className="subtle" data-testid="per-item-hint">Phiếu có {itemCount} món: bấm "Làm món này" ở từng món, làm xong món này mới làm món tiếp theo.</p>

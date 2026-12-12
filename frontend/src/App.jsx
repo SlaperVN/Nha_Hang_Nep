@@ -11,6 +11,7 @@ import CustomerHome from './pages/customer/CustomerHome.jsx';
 import ServerHome from './pages/server/ServerHome.jsx';
 import KitchenHome from './pages/kitchen/KitchenHome.jsx';
 import KitchenOverview from './pages/kitchen/KitchenOverview.jsx';
+import KitchenOrderPage from './pages/kitchen/KitchenOrderPage.jsx';
 import ManagerHome from './pages/manager/ManagerHome.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import MenuPage from './pages/customer/MenuPage.jsx';
@@ -86,6 +87,7 @@ const ROLE_PAGES = {
   ],
   [ROLES.KITCHEN]: [
     { path: 'don-vao-bep', element: <KitchenHome eyebrow="Nhân viên bếp · Đơn vào bếp" title="Đơn vào bếp" /> },
+    { path: 'don-vao-bep/:orderId', element: <KitchenOrderPage /> },
     // Trước đây hai mục menu này không có route nên rơi vào trang tạm "đang chuẩn bị" (cả mô phỏng lẫn thật).
     { path: 'mon-dang-lam', element: <KitchenHome eyebrow="Nhân viên bếp · Món đang làm" title="Món đang làm" only={['PREPARING']} /> },
     { path: 'lich-su', element: <KitchenHistoryPage /> },

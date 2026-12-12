@@ -54,6 +54,17 @@ const toMin = (hhmm) => {
 };
 
 /**
+ * Nhà hàng đang đóng cửa? Chỉ áp dụng khi dùng backend thật (backend chặn đặt món/thanh toán ngoài giờ: 409 RESTAURANT_CLOSED).
+ * Mô phỏng luôn mở (mốc "bây giờ" cố định 19:30). Trả { closed, open, close }.
+ */
+export function closedNow(current = now()) {
+  const { open, close } = openingHoursNow();
+  if (!isRealApi()) return { closed: false, open, close };
+  const m = minutesOfDayVN(current);
+  return { closed: m < toMin(open) || m >= toMin(close), open, close };
+}
+
+/**
  * "HH:mm" của HÔM NAY theo giờ Việt Nam (UTC+7) -> ISO (UTC) để gửi/so sánh. Sai định dạng -> null.
  * Ví dụ 10:30 ngày 15/11 (VN) -> 2026-11-15T03:30:00.000Z.
  */

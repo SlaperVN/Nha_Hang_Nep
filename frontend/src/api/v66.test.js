@@ -70,3 +70,24 @@ describe('Phục vụ đặt món mang đi hộ khách (mô phỏng)', () => {
     expect(board.tickets.some((t) => t.code === order.code)).toBe(true);
   });
 });
+
+describe('Ngoài giờ mở cửa (backend thật)', () => {
+  it('mô phỏng luôn mở; thật: trong giờ -> mở, ngoài giờ -> đóng', async () => {
+    const { closedNow } = await import('./clock.js');
+    const { setApiMode } = await import('./apiMode.js');
+    const { resetPublicSettingsForTest } = await import('./real/settings.js');
+    expect(closedNow(new Date('2026-12-12T20:00:00Z')).closed).toBe(false); // mô phỏng
+    setApiMode('real');
+    try {
+      resetPublicSettingsForTest({ GIO_MO_CUA: '07:00', GIO_DONG_CUA: '22:00' });
+      expect(closedNow(new Date('2026-12-12T03:00:00Z'))).toMatchObject({ closed: false, open: '07:00', close: '22:00' }); // 10:00 VN
+      expect(closedNow(new Date('2026-12-12T16:00:00Z')).closed).toBe(true); // 23:00 VN
+      expect(closedNow(new Date('2026-12-12T22:00:00Z')).closed).toBe(true); // 05:00 VN
+      expect(closedNow(new Date('2026-12-12T15:00:00Z')).closed).toBe(true); // 22:00 VN đúng giờ đóng
+      expect(closedNow(new Date('2026-12-12T00:00:00Z')).closed).toBe(false); // 07:00 VN đúng giờ mở
+    } finally {
+      setApiMode('mock');
+      resetPublicSettingsForTest(null);
+    }
+  });
+});

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Button from '../../components/Button.jsx';
 import Icon from '../../components/Icon.jsx';
 import Alert from '../../components/Alert.jsx';
+import ClosedNotice from '../../components/ClosedNotice.jsx';
 import NoteField from '../../components/NoteField.jsx';
 import { TextField, SelectField } from '../../components/Field.jsx';
 import { EmptyState, Skeleton } from '../../components/States.jsx';
@@ -136,6 +137,7 @@ export default function CheckoutPage() {
         </Link>
       </div>
 
+      <ClosedNotice doing="đặt món" />
       {failure ? (
         <Alert
           tone="error"

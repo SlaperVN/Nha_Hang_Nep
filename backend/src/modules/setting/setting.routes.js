@@ -4,18 +4,20 @@ import { authorize } from '../../middlewares/authorize.js';
 import * as controller from './setting.controller.js';
 import { query } from '../../database/with-tx.js';
 import { h } from '../../shared/route.js';
+import { isOpenNow } from '../../middlewares/require-open.js';
 import { AppError } from '../../shared/app-error.js';
 
 const router = Router();
 // Công khai: các thông số FE cần để hiển thị tiền (không lộ cấu hình nhạy cảm)
 router.get('/public', h(async () => {
   const { rows } = await query(`SELECT khoa_cau_hinh, gia_tri FROM cau_hinh_he_thong
-    WHERE khoa_cau_hinh IN ('PHI_DICH_VU_PHAN_TRAM','VAT_PHAN_TRAM','GIA_DA_BAO_GOM_VAT','MON_SO_LUONG_TOI_DA','THOI_LUONG_GIU_BAN_PHUT','QR_HET_HAN_PHUT','DAT_BAN_SUA_HUY_TRUOC_GIO','DAT_BAN_QUA_HAN_PHUT','COC_MOI_NGUOI','THOI_GIAN_GIU_COC_PHUT','MON_MANG_DI_CHUAN_BI_PHUT','MON_MANG_DI_QUA_HAN_PHUT')`);
+    WHERE khoa_cau_hinh IN ('PHI_DICH_VU_PHAN_TRAM','VAT_PHAN_TRAM','GIA_DA_BAO_GOM_VAT','MON_SO_LUONG_TOI_DA','THOI_LUONG_GIU_BAN_PHUT','QR_HET_HAN_PHUT','DAT_BAN_SUA_HUY_TRUOC_GIO','DAT_BAN_QUA_HAN_PHUT','COC_MOI_NGUOI','THOI_GIAN_GIU_COC_PHUT','MON_MANG_DI_CHUAN_BI_PHUT','MON_MANG_DI_QUA_HAN_PHUT','CHAN_THANH_TOAN_NGOAI_GIO','CHAN_DAT_MON_NGOAI_GIO')`);
   const out = Object.fromEntries(rows.map((r) => [r.khoa_cau_hinh, Number(r.gia_tri)]));
   // ĐX-2: giờ mở/đóng cửa của chi nhánh (chuỗi HH:MM) để FE dựng khung giờ đặt bàn/lấy món.
   const { rows: [cn] } = await query(`SELECT to_char(gio_mo_cua, 'HH24:MI') AS mo, to_char(gio_dong_cua, 'HH24:MI') AS dong
     FROM chi_nhanh WHERE trang_thai = 'HOAT_DONG' ORDER BY ma_chi_nhanh LIMIT 1`);
   if (cn) { out.GIO_MO_CUA = cn.mo; out.GIO_DONG_CUA = cn.dong; }
+  out.NHA_HANG_DANG_MO = (await isOpenNow()).open ? 1 : 0;
   return out;
 }));
 router.use(authenticate, authorize('QUAN_LY'));

@@ -151,8 +151,8 @@ describe('[ORD-03] Khách đặt mang đi (backend v3) và giờ lấy', () => {
     expect(now().toISOString()).toBe(new Date(MOCK_NOW).toISOString());
   });
 
-  it('khung giờ: mô phỏng 2 khung trưa/tối; thật: cấu hình tạm 08:00–22:00 (nhận đến 21:30), đọc GIO_MO_CUA/GIO_DONG_CUA nếu /settings/public có', async () => {
-    expect(pickupWindows()).toEqual([{ from: '08:00', to: '21:30' }]);
+  it('khung giờ: mô phỏng 2 khung trưa/tối; thật: cấu hình tạm 07:00–22:00 (nhận đến 21:30), đọc GIO_MO_CUA/GIO_DONG_CUA nếu /settings/public có', async () => {
+    expect(pickupWindows()).toEqual([{ from: '07:00', to: '21:30' }]);
     expect(isValidPickup('2026-11-15T07:30:00Z')).toBe(true); // 14:30 VN — giữa trưa và tối, mô phỏng không cho
     expect(isValidPickup('2026-11-15T03:10:00Z')).toBe(false); // chưa đủ 15 phút
     expect(isValidPickup('2026-11-15T14:45:00Z')).toBe(false); // 21:45 VN, quá giờ nhận
@@ -167,7 +167,7 @@ describe('[ORD-03] Khách đặt mang đi (backend v3) và giờ lấy', () => {
   it('/settings/public chưa có giờ mở cửa (như backend v3 hiện tại) hoặc lỗi mạng: dùng mặc định, không chặn màn hình', async () => {
     route('GET', '/settings/public', () => ok({ PHI_DICH_VU_PHAN_TRAM: 5, VAT_PHAN_TRAM: 8, GIA_DA_BAO_GOM_VAT: 0 }));
     await loadPublicSettings();
-    expect(openingHoursNow()).toEqual({ open: '08:00', close: '22:00' });
+    expect(openingHoursNow()).toEqual({ open: '07:00', close: '22:00' });
     resetPublicSettingsForTest();
     vi.mocked(fetch).mockRejectedValueOnce(new TypeError('Failed to fetch'));
     await expect(loadPublicSettings()).resolves.toEqual({});
@@ -188,7 +188,7 @@ describe('[ORD-03] Khách đặt mang đi (backend v3) và giờ lấy', () => {
   it('thiếu tên/SĐT, giờ lấy ngoài giờ mở cửa: lỗi theo ô (details.fields), không gọi mạng', async () => {
     await expect(orders.placeTakeawayOrder({ customer: { name: '', phone: '12' }, pickupAt: '2026-11-15T15:30:00Z', items: [{ dishId: '4', qty: 1 }] }, { idempotencyKey: 'k' })).rejects.toMatchObject({
       code: 'VALIDATION_ERROR',
-      details: { fields: { name: expect.any(String), phone: expect.any(String), pickupAt: 'Ngoài giờ nhận đơn: 08:00–21:30.' } },
+      details: { fields: { name: expect.any(String), phone: expect.any(String), pickupAt: 'Ngoài giờ nhận đơn: 07:00–21:30.' } },
     });
     expect(calls).toHaveLength(0);
   });
@@ -274,12 +274,12 @@ describe('[v6.6] cấu hình thời gian chuẩn bị món mang đi', () => {
   it('đọc MON_MANG_DI_CHUAN_BI_PHUT từ /settings/public; thiếu thì mặc định 15; giờ lấy sớm hơn bị từ chối', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-11-15T03:00:00Z')); // 10:00 giờ VN
-    route('GET', '/settings/public', () => ok({ MON_MANG_DI_CHUAN_BI_PHUT: 30, GIO_MO_CUA: '08:00', GIO_DONG_CUA: '22:00' }));
+    route('GET', '/settings/public', () => ok({ MON_MANG_DI_CHUAN_BI_PHUT: 30, GIO_MO_CUA: '07:00', GIO_DONG_CUA: '22:00' }));
     await loadPublicSettings();
     expect(prepMinutes()).toBe(30);
     expect(isValidPickup('2026-11-15T03:20:00Z')).toBe(false); // 20 phút: chưa đủ 30
     expect(isValidPickup('2026-11-15T03:40:00Z')).toBe(true);
-    resetPublicSettingsForTest({ GIO_MO_CUA: '08:00', GIO_DONG_CUA: '22:00' });
+    resetPublicSettingsForTest({ GIO_MO_CUA: '07:00', GIO_DONG_CUA: '22:00' });
     expect(prepMinutes()).toBe(15);
   });
 });

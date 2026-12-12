@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Button from '../../components/Button.jsx';
 import Alert from '../../components/Alert.jsx';
+import ClosedNotice from '../../components/ClosedNotice.jsx';
 import Icon from '../../components/Icon.jsx';
 import QrCode from '../../components/LazyQrCode.jsx';
 import StatusBadge from '../../components/StatusBadge.jsx';
@@ -170,7 +171,7 @@ function PayView({ data, user, onPaid }) {
                       <dd data-testid="qr-order">{qr.orderCode}</dd>
                     </div>
                     <div>
-                      <dt>Mã tham chiếu</dt>
+                      <dt>Nội dung chuyển khoản</dt>
                       <dd>{qr.ref}</dd>
                     </div>
                     <div>
@@ -237,6 +238,7 @@ function RealPayView({ data }) {
         </div>
         <StatusBadge kind="order" status={order.status} data-testid="order-status" />
       </div>
+      <ClosedNotice doing="thanh toán" />
       <div className="cart-layout">
         <section className="card" aria-label="Hóa đơn">
           <h2 className="card-title">Hóa đơn tạm tính</h2>

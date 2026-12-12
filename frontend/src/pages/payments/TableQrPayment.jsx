@@ -97,7 +97,7 @@ export default function TableQrPayment({ tableId, orderId, total }) {
                 ) : null}
                 {byOrder ? (
                   <>
-                    <dt>Mã giao dịch</dt>
+                    <dt>Mã giao dịch (đọc cho nhân viên)</dt>
                     <dd data-testid="table-pay-txid">{payment.paymentId}</dd>
                   </>
                 ) : null}

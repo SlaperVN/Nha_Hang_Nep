@@ -151,7 +151,7 @@ export default function OrderEditorPage({ base, eyebrow, payBase }) {
       ) : null}
       <ServerNotices />
 
-      <div className="cart-layout">
+      <div className="cart-layout cart-layout--staff">
         <section>
           {o.batches.map((b) => (
             <div key={b.no} className="table-card editor-batch" data-testid="editor-batch" data-batch={b.no}>

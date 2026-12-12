@@ -8,6 +8,7 @@ import * as svc from './table.service.js';
 import { validate } from '../../middlewares/validate.js';
 import { h } from '../../shared/route.js';
 import { z } from 'zod';
+import { requireOpenForOrdering } from '../../middlewares/require-open.js';
 
 const tableSchema = z.object({
   ten_ban: z.string().trim().min(1, 'Vui lòng nhập tên bàn').max(50),
@@ -40,7 +41,7 @@ router.get('/tables/:id', authenticate, authorize('PHUC_VU', 'QUAN_LY', 'THU_NGA
 router.patch('/tables/:id', authenticate, authorize('QUAN_LY'), validate(tableSchema.partial()), h((req) => admin.updateTable(parseInt(req.params.id, 10), req.body, req.user.userId)));
 router.delete('/tables/:id', authenticate, authorize('QUAN_LY'), h((req) => admin.deleteTable(parseInt(req.params.id, 10), req.user.userId)));
 router.patch('/tables/:id/status', authenticate, authorize('PHUC_VU', 'QUAN_LY'), validate(statusSchema), h((req) => admin.setTableStatus(parseInt(req.params.id, 10), req.body.trang_thai, req.user)));
-router.post('/tables/:id/open', authenticate, authorize('PHUC_VU', 'QUAN_LY'), validate(openSchema), h((req) => admin.openTable(parseInt(req.params.id, 10), req.body, req.user.userId), 201));
+router.post('/tables/:id/open', authenticate, authorize('PHUC_VU', 'QUAN_LY'), requireOpenForOrdering, validate(openSchema), h((req) => admin.openTable(parseInt(req.params.id, 10), req.body, req.user.userId), 201));
 router.post('/tables/:id/qr', authenticate, authorize('QUAN_LY'), h((req) => admin.regenerateQr(parseInt(req.params.id, 10), req.user.userId), 201));
 router.post('/transfer-order', authenticate, authorize('PHUC_VU', 'QUAN_LY'), controller.transferOrder);
 router.post('/merge-orders', authenticate, authorize('PHUC_VU', 'QUAN_LY'), controller.mergeOrders);

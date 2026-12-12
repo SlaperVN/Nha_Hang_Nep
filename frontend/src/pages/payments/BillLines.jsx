@@ -27,7 +27,7 @@ export default function BillLines({ bill, voucher, compact = false }) {
         <dt>Tổng cần thu</dt>
         <dd data-testid="bill-total">{formatMoney(bill.total)}</dd>
       </div>
-      {compact ? null : bill.fromBackend ? <p className="field__hint" data-testid="bill-backend-note">Tổng cần thu do backend tính (đã gồm giảm giá, phí, VAT theo cấu hình backend).</p> : <p className="field__hint">Phí dịch vụ tính trên (Tạm tính − Giảm giá); VAT tính trên (Tạm tính − Giảm giá + Phí dịch vụ). Món đã hủy không tính.</p>}
+      {compact ? null : bill.fromBackend ? <p className="field__hint" data-testid="bill-backend-note">Tổng cần thu đã gồm giảm giá, phí dịch vụ và VAT theo cấu hình nhà hàng.</p> : <p className="field__hint">Phí dịch vụ tính trên (Tạm tính − Giảm giá); VAT tính trên (Tạm tính − Giảm giá + Phí dịch vụ). Món đã hủy không tính.</p>}
     </dl>
   );
 }

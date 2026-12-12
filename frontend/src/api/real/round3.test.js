@@ -139,11 +139,11 @@ describe('[Lỗi 4] Giờ nhập tay: giờ Việt Nam (UTC+7), hợp lệ trong
     expect(todayAtVN('9h30', at)).toBeNull();
   });
 
-  it('lý do cụ thể: quá khứ, chưa đủ 15 phút, ngoài giờ nhận đơn (cấu hình tạm 08:00–22:00, nhận đến 21:30); hợp lệ -> null', () => {
+  it('lý do cụ thể: quá khứ, chưa đủ 15 phút, ngoài giờ nhận đơn (cấu hình tạm 07:00–22:00, nhận đến 21:30); hợp lệ -> null', () => {
     setMockNow(at.toISOString());
     expect(pickupProblem(todayAtVN('09:00', at), at)).toBe('Giờ này đã qua. Vui lòng chọn giờ sau hiện tại.');
     expect(pickupProblem(todayAtVN('10:10', at), at)).toBe('Bếp cần ít nhất 15 phút chuẩn bị: chọn giờ từ 10:15 trở đi.');
-    expect(pickupProblem(todayAtVN('21:45', at), at)).toBe('Ngoài giờ nhận đơn: 08:00–21:30.');
+    expect(pickupProblem(todayAtVN('21:45', at), at)).toBe('Ngoài giờ nhận đơn: 07:00–21:30.');
     expect(pickupProblem(todayAtVN('14:30', at), at)).toBeNull();
     expect(pickupProblem(null, at)).toBe('Nhập giờ dạng HH:mm, ví dụ 11:30.');
   });

@@ -6,6 +6,7 @@ import { validate } from '../../middlewares/validate.js';
 import { AppError } from '../../shared/app-error.js';
 import { createOrderSchema, addItemsSchema, updateQtySchema } from './order.schema.js';
 import * as controller from './order.controller.js';
+import { requireOpenForOrdering } from '../../middlewares/require-open.js';
 
 const router = Router();
 
@@ -44,7 +45,7 @@ function resolveActor(...staffRoles) {
   };
 }
 
-router.post('/', allowStaffOrGuest, validate(createOrderSchema), controller.createOrder);
+router.post('/', allowStaffOrGuest, requireOpenForOrdering, validate(createOrderSchema), controller.createOrder);
 
 // Các route dành cho nhân viên
 router.get('/', authenticate, authorize('PHUC_VU', 'QUAN_LY', 'THU_NGAN'), controller.getOrders);
@@ -58,7 +59,7 @@ router.patch(
   controller.serveItem
 );
 router.post('/:id/cancel', resolveActor('PHUC_VU', 'QUAN_LY'), controller.cancelOrder);
-router.post('/:id/items', resolveActor('PHUC_VU', 'QUAN_LY'), validate(addItemsSchema), controller.addItems);
+router.post('/:id/items', resolveActor('PHUC_VU', 'QUAN_LY'), requireOpenForOrdering, validate(addItemsSchema), controller.addItems);
 router.post('/items/:itemId/cancel', resolveActor('PHUC_VU', 'QUAN_LY', 'DAU_BEP'), controller.cancelItem);
 router.patch('/items/:itemId', resolveActor('PHUC_VU', 'QUAN_LY'), validate(updateQtySchema), controller.updateItemQuantity);
 router.post('/:id/coupons', authenticate, authorize('PHUC_VU', 'QUAN_LY', 'THU_NGAN'), controller.applyCoupon);

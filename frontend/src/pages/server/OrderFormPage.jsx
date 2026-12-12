@@ -95,7 +95,7 @@ export default function OrderFormPage({ base, eyebrow }) {
           {error.message}
         </Alert>
       ) : null}
-      <div className="cart-layout">
+      <div className="cart-layout cart-layout--staff">
         <section className="card checkout-form">
           <SelectField
             label="Loại đơn"

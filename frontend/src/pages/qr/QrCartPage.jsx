@@ -3,6 +3,7 @@ import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import Button from '../../components/Button.jsx';
 import Icon from '../../components/Icon.jsx';
 import Alert from '../../components/Alert.jsx';
+import ClosedNotice from '../../components/ClosedNotice.jsx';
 import QtyStepper from '../../components/QtyStepper.jsx';
 import NoteField from '../../components/NoteField.jsx';
 import { EmptyState, Skeleton } from '../../components/States.jsx';
@@ -55,6 +56,7 @@ export default function QrCartPage() {
       <h1 className="qr-title">Giỏ của {table.name}</h1>
       <p className="qr-sub">{order ? `Bàn đang có đơn ${order.code}: món sẽ được gọi thêm thành đợt mới.` : 'Món sẽ được gửi xuống bếp ngay khi bạn xác nhận.'}</p>
 
+      <ClosedNotice doing="gọi món" />
       {isWaiterFirstOrderError(failure) || isWaiterFirstOrderError(orderError) ? (
         <WaiterFirstOrderNotice tableId={table.id} />
       ) : failure ? (
